@@ -102,8 +102,8 @@ def test_person_dies_at_zero_energy(person):
     assert person.isDead()
 
 
-def test_person_sonar_costs_5_energy_and_does_not_move(person, world):
-    """Sonar is a scan: it costs 5 energy but the player stays put."""
+def test_person_sonar_costs_3_energy_and_does_not_move(person, world):
+    """Sonar is a scan: it costs 3 energy but the player stays put."""
     person.sonar(world, "up")
-    assert person.getEnergy() == 15
+    assert person.getEnergy() == 17
     assert person.getPosition() == (2, 2)

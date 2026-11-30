@@ -59,13 +59,24 @@ def test_bumping_a_wall_does_not_repeat_the_landmark_you_stand_on(person, level_
     assert "Pillar" not in controller.ui.said()
 
 
-def test_sonar_costs_5_energy(person, level_kwargs):
+def test_sonar_costs_3_energy(person, level_kwargs):
     controller = make_controller(person, level_kwargs)
 
     controller.handleCommand(Command(verb="sonar", arg="up"))
 
-    assert person.getEnergy() == 15
-    assert "Energy: 15" in controller.ui.said()
+    assert person.getEnergy() == 17
+    assert "Energy: 17" in controller.ui.said()
+
+
+def test_sonar_with_two_energy_is_rejected(person, level_kwargs):
+    controller = make_controller(person, level_kwargs)
+    person.decreaseEnergy(18)
+
+    controller.handleCommand(Command(verb="sonar", arg="up"))
+
+    assert person.getEnergy() == 2
+    assert controller.running
+    assert controller.ui.said().strip() == "Not enough energy for sonar.\nEnergy: 2"
 
 
 def test_status_shows_energy_and_costs_nothing(person, level_kwargs):

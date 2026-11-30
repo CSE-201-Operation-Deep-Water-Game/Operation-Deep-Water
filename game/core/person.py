@@ -29,17 +29,21 @@ class Person:
     def decreaseEnergy(self, amount: int) -> None:
         self.energyAmt -= amount
 
-    def sonar(self, map: map_module.Map, arg: str) -> str:
+    def sonar(self, map: map_module.Map, arg: str) -> str | None:
         """Calls sonar on current map and decreases energy
 
         params:
          map: map object
          arg: direction of sonar
 
-         :return str: message returned from sonar (displays visual view of surroundings)
+         :return: scan output, or None if energy is too low
         """
+        energyCost = 3
+        if self.getEnergy() < energyCost:
+            return None
+
         surroundings = map.sonar(self, arg)
-        self.decreaseEnergy(3)
+        self.decreaseEnergy(energyCost)
         return surroundings
 
     def getEnergy(self) -> int:

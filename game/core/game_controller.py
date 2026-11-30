@@ -98,6 +98,10 @@ class GameController:
 
         elif cmd.verb == "sonar":
             message = self.person.sonar(self.currentLevel.map, cmd.arg)
+            if message is None:
+                self.ui.print(f"Not enough energy for sonar.\nEnergy: {self.person.getEnergy()}")
+                return
+
             response = self.currentLevel.onSonar(self.person)
             if response:
                 message += f"\n{response}"
