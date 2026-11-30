@@ -28,10 +28,10 @@ LAYOUT: list[str] = [
 
 # (x, y): (direction, magnitude). Every "~" in LAYOUT needs an entry here.
 WAVES: dict[tuple[int, int], tuple[str, int]] = {
-    (1, 0): ("down", 3),
+    (1, 0): ("right", 1),
     (10, 0): ("up", 3),
     (11, 0): ("left", 4),
-    (2, 1): ("right", 4),
+    (2, 1): ("up", 2),
     (5, 2): ("up", 4),
     (5, 3): ("down", 4),
     (1, 5): ("right", 3),
