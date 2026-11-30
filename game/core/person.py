@@ -39,7 +39,7 @@ class Person:
          :return str: message returned from sonar (displays visual view of surroundings)
         """
         surroundings = map.sonar(self, arg)
-        self.decreaseEnergy(5)
+        self.decreaseEnergy(3)
         return surroundings
 
     def getEnergy(self) -> int:
