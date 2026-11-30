@@ -97,4 +97,7 @@ class FinalLevel(Level):
         self.isTimerOver = False
         self.isTimerStarted = True
         self.timer = threading.Timer(self.CHASE_SECONDS, self.onTimerEnd)
+        # Daemon thread: a running timer must not keep the program alive after
+        # the player wins or quits.
+        self.timer.daemon = True
         self.timer.start()

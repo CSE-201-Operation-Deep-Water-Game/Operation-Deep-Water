@@ -11,6 +11,7 @@ from game.core.checkpoint_manager import CheckpointManager
 from game.core.game_controller import GameController
 from game.levels.tutorial_level import TutorialLevel
 from game.ui.terminal_interface import TerminalInterface
+from game.world.tile import Tile
 
 
 def make_controller(person, level_kwargs, typed_inputs=()):
@@ -184,6 +185,49 @@ def test_start_shows_the_briefing_and_the_level_intro(person, level_kwargs):
 
     assert controller.ui.briefing_shown
     assert "Entering." in controller.ui.said()
+
+
+def make_controller_with_exit_next_to_player(person, level_kwargs, typed_inputs):
+    """Two levels. In the first, the tile right of the player (3, 2) is the exit."""
+    controller = make_controller(person, level_kwargs, typed_inputs)
+    exit_tile = Tile(x=3, y=2, tileType="exit", landmark="")
+    controller.currentLevel.map.setTile(3, 2, exit_tile)
+    controller.levels.append(TutorialLevel(**level_kwargs, hints=[]))
+    return controller
+
+
+def test_reaching_the_exit_is_announced_only_once(person, level_kwargs):
+    """Regression: 'You reached the exit.' used to print twice."""
+    controller = make_controller_with_exit_next_to_player(
+        person, level_kwargs, typed_inputs=["move right", "quit"]
+    )
+
+    controller.run()
+
+    assert controller.ui.said().count("You reached the exit.") == 1
+
+
+def test_dying_on_the_exit_step_and_quitting_does_not_start_the_next_level(person, level_kwargs):
+    """Regression: dying on the exit, then answering 'no', still advanced the level."""
+    controller = make_controller_with_exit_next_to_player(
+        person, level_kwargs, typed_inputs=["move right", "no"]
+    )
+    first_level = controller.currentLevel
+    person.energyAmt = 1  # this move uses the last energy
+
+    controller.run()
+
+    assert not controller.running
+    assert controller.currentLevel is first_level
+
+
+def test_losing_ending_text_has_spaces_between_sentences(person, level_kwargs):
+    """Regression: the sentences used to run together ('empty-handed.The NAYRB')."""
+    controller = make_controller(person, level_kwargs)
+
+    controller.endGame(False)
+
+    assert "empty-handed. The NAYRB is still below. The mission has failed. Your" in controller.ui.said()
 
 
 # ---------- TerminalInterface (the real screen) ----------

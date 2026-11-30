@@ -7,6 +7,7 @@ Remember: y grows UP, so 'up' is y + 1.
 
 import pytest
 
+from game.levels.final_level_layout import buildFinalLevel
 from game.levels.puzzle_level import PuzzleLevel
 from game.levels.tutorial_level import TutorialLevel
 from game.levels.wave_room import WaveRoom
@@ -201,6 +202,20 @@ def test_each_build_gives_a_fresh_map():
     first = buildWaveRoom()
     second = buildWaveRoom()
     assert first.map.getTile(0, 0) is not second.map.getTile(0, 0)
+
+
+# ---------- Final Level ----------
+
+def test_final_level_timer_does_not_keep_the_program_alive(person):
+    """Regression: a normal timer thread kept the game open for 30 seconds after quitting."""
+    final = buildFinalLevel()
+    final.start(person)
+
+    final.handleMove(person, "up")  # the first move starts the chase timer
+
+    assert final.timer is not None
+    assert final.timer.daemon
+    final.start(person)  # restarting the level cancels the timer
 
 
 # ---------- Puzzle Level ----------

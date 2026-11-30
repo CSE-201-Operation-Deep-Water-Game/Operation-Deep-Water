@@ -67,8 +67,10 @@ class GameController:
                 continue
             self.handleCommand(command)
 
-            if self.currentLevel.complete:
-                self.ui.print("You reached the exit.")
+            # Only advance if the game is still going (the player may have died
+            # on the exit step and chosen not to restart). The level itself
+            # already printed "You reached the exit." in its move message.
+            if self.running and self.currentLevel.complete:
                 self.advanceLevel()
 
 
@@ -172,8 +174,8 @@ class GameController:
             )
         else:
             self.ui.print(
-                "You reach the surface empty-handed."
-                "The NAYRB still below. The mission has failed."
+                "You reach the surface empty-handed. "
+                "The NAYRB is still below. The mission has failed. "
                 "Your commander is not going to be happy about this."
             )
 

@@ -42,7 +42,6 @@ def main() -> None:
             "move": "move",
             "status": "status",
             "sonar": "sonar",
-            "grab": "grab",
             "quit": "quit",
             "end": "end",
         }
