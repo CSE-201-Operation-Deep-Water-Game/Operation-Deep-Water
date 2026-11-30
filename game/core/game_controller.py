@@ -170,7 +170,7 @@ class GameController:
                 "surface. The NAYRB is secure. A radio signal breaks through the static. "
                 "It's time to go home. YOU WON!"
             )
-        elif isinstance(self.currentLevel, FinalLevel) and self.currentLevel.isComplete():
+        else:
             self.ui.print(
                 "You reach the surface empty-handed."
                 "The NAYRB still below. The mission has failed."
